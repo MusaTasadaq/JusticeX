@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JUSTICEX | Online Crime Reporting & Complaint Escalation</title>
+
+    <style>
+        /* =========================================
+           JUSTICEX WEBSITE
+           Orange • Navy Blue • Black
+        ========================================== */
+
+        :root {
+            --orange: #f58220;
+            --orange-dark: #d96408;
+            --navy: #071a33;
+            --navy-light: #0d2d52;
+            --black: #0b0b0b;
+            --white: #ffffff;
+            --light: #f5f6f8;
+            --gray: #697386;
+            --border: #e2e5e9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================== */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(7, 26, 51, 0.97);
+            backdrop-filter: blur(10px);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 16px 8%;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            color: var(--orange);
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           HERO
+        ========================================== */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 8% 80px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 25%,
+                    rgba(245,130,32,0.18),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(245,130,32,0.08),
+                    transparent 25%
+                ),
+                linear-gradient(
+                    135deg,
+                    #020a14,
+                    var(--navy)
+                );
+
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 8vw, 100px);
+            line-height: 0.98;
+            letter-spacing: -3px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero p {
+            color: #c7d0d9;
+            font-size: 18px;
+            max-width: 760px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.35);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .hero-mark {
+            position: absolute;
+            right: 8%;
+            bottom: 8%;
+            font-size: 160px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.025);
+            user-select: none;
+        }
+
+        /* =========================================
+           GENERAL SECTION
+        ========================================== */
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-label {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: clamp(36px, 5vw, 62px);
+            line-height: 1.1;
+            max-width: 900px;
+            margin-bottom: 20px;
+        }
+
+        .section-text {
+            max-width: 850px;
+            color: var(--gray);
+            font-size: 17px;
+        }
+
+        /* =========================================
+           INTRO
+        ========================================== */
+
+        .intro {
+            background: var(--white);
+        }
+
+        .highlight-grid {
+            margin-top: 55px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .highlight-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            transition: 0.3s;
+            border-top: 4px solid var(--orange);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .highlight-number {
+            color: var(--orange);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .highlight-card h3 {
+            color: var(--navy);
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .highlight-card p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* =========================================
+           MAIN FEATURE
+        ========================================== */
+
+        .main-feature {
+            background: var(--light);
+        }
+
+        .feature-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            margin-top: 45px;
+        }
+
+        .feature-visual {
+            min-height: 420px;
+            border-radius: 20px;
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(245,130,32,0.22),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    var(--navy),
+                    #020a14
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-circle {
+            width: 240px;
+            height: 240px;
+            border: 2px solid var(--orange);
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--orange);
+            font-size: 90px;
+            font-weight: bold;
+
+            box-shadow:
+                0 0 0 25px rgba(245,130,32,0.04),
+                0 0 0 50px rgba(245,130,32,0.03);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .feature-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--gray);
+        }
+
+        .feature-list strong {
+            color: var(--navy);
+        }
+
+        /* =========================================
+           FEATURES
+        ========================================== */
+
+        .features {
+            background: var(--navy);
+        }
+
+        .features .section-title {
+            color: white;
+        }
+
+        .features .section-text {
+            color: #b8c4cf;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.055);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245,130,32,0.7);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(245,130,32,0.12);
+            border: 1px solid rgba(245,130,32,0.35);
+            border-radius: 10px;
+
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: #b8c4cf;
+            font-size: 15px;
+        }
+
+        /* =========================================
+           HOW TO USE
+        ========================================== */
+
+        .how {
+            background: white;
+        }
+
+        .steps {
+            margin-top: 55px;
+            position: relative;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .step-number {
+            width: 72px;
+            height: 72px;
+
+            background: var(--navy);
+            border: 3px solid var(--orange);
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--orange);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .step-content {
+            padding-top: 5px;
+        }
+
+        .step-content h3 {
+            color: var(--navy);
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: var(--gray);
+            max-width: 850px;
+        }
+
+        .step-details {
+            margin-top: 16px;
+            padding: 20px;
+            background: var(--light);
+            border-left: 4px solid var(--orange);
+            border-radius: 6px;
+        }
+
+        .step-details ul {
+            padding-left: 20px;
+            color: var(--gray);
+        }
+
+        .step-details li {
+            margin: 8px 0;
+        }
+
+        /* =========================================
+           FLOW SECTION
+        ========================================== */
+
+        .flow {
+            background: var(--black);
+            color: white;
+        }
+
+        .flow .section-title {
+            color: white;
+        }
+
+        .flow .section-text {
+            color: #aab3bc;
+        }
+
+        .flow-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .flow-item {
+            padding: 25px 18px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .flow-item span {
+            display: block;
+            color: var(--orange);
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .flow-item p {
+            color: #aab3bc;
+            font-size: 14px;
+        }
+
+        /* =========================================
+           PRIVACY
+        ========================================== */
+
+        .privacy {
+            background: var(--light);
+        }
+
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .privacy-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .privacy-card h3 {
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .privacy-card p {
+            color: var(--gray);
+        }
+
+        /* =========================================
+           IMPORTANT NOTICE
+        ========================================== */
+
+        .notice {
+            background: var(--orange);
+            color: white;
+        }
+
+        .notice-content {
+            max-width: 1000px;
+        }
+
+        .notice h2 {
+            font-size: clamp(35px, 5vw, 60px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .notice p {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================== */
+
+        footer {
+            background: #020914;
+            color: white;
+            padding: 70px 8% 25px;
+        }
+
+        .footer-logo {
+            color: var(--orange);
+            font-size: 35px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #9aa7b5;
+            max-width: 600px;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+
+            color: #72808e;
+            font-size: 13px;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            .feature-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .flow-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 8%;
+                background: var(--navy);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 75px 6%;
+            }
+
+            nav {
+                padding: 15px 6%;
+            }
+
+            .hero {
+                padding: 120px 6% 70px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .step {
+                grid-template-columns: 75px 1fr;
+                gap: 15px;
+            }
+
+            .step-number {
+                width: 58px;
+                height: 58px;
+            }
+
+            .flow-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .feature-visual {
+                min-height: 320px;
+            }
+
+            .feature-circle {
+                width: 190px;
+                height: 190px;
+                font-size: 70px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <nav>
+
+        <a href="#home" class="logo">
+            JUSTICEX
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How to Use</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+        </ul>
+
+        <button class="menu-btn" onclick="toggleMenu()">
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ONLINE CRIME REPORTING & COMPLAINT ESCALATION
+            </div>
+
+            <h1>
+                Report.<br>
+                Track.<br>
+                <span>Follow Up.</span>
+            </h1>
+
+            <p>
+                JUSTICEX is a digital crime-reporting and police
+                complaint-management application designed to make it
+                easier for citizens to report crimes, submit complaints,
+                and track their cases online.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="btn btn-primary">
+                    Explore JUSTICEX
+                </a>
+
+                <a href="#how" class="btn btn-outline">
+                    How It Works
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-mark">
+            JX
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         ABOUT
+    ====================================== -->
+
+    <section class="intro" id="about">
+
+        <div class="section-label">
+            ABOUT JUSTICEX
+        </div>
+
+        <h2 class="section-title">
+            A More Transparent and Accountable
+            Complaint Process.
+        </h2>
+
+        <p class="section-text">
+            JUSTICEX is designed to help citizens report crimes,
+            submit police complaints, and track their cases online.
+            Its main objective is to support a transparent,
+            time-bound, and accountable complaint-follow-up process
+            so that submitted complaints do not simply remain pending
+            without follow-up.
+        </p>
+
+        <div class="highlight-grid">
+
+            <div class="highlight-card">
+
+                <div class="highlight-number">
+                    01
+                </div>
+
+                <h3>Report Online</h3>
+
+                <p>
+                    Submit crime reports and police complaints through
+                    a convenient digital platform.
+                </p>
+
+            </div>
+
+            <div class="highlight-card">
+
+                <div class="highlight-number">
+                    02
+                </div>
+
+                <h3>Track Progress</h3>
+
+                <p>
+                    Follow complaint status and receive information
+                    about the progress of your submitted complaint.
+                </p>
+
+            </div>
+
+            <div class="highlight-card">
+
+                <div class="highlight-number">
+                    03
+                </div>
+
+                <h3>Stay Informed</h3>
+
+                <p>
+                    Receive notifications when a complaint is received,
+                    assigned, or updated.
+                </p>
+
+            </div>
+
+            <div class="highlight-card">
+
+                <div class="highlight-number">
+                    04
+                </div>
+
+                <h3>Follow Up</h3>
+
+                <p>
+                    Support reminders and escalation for complaints
+                    where action or a status update has been delayed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         AUTOMATED FOLLOW-UP
+    ====================================== -->
+
+    <section class="main-feature">
+
+        <div class="section-label">
+            THE KEY FEATURE
+        </div>
+
+        <h2 class="section-title">
+            Automated Follow-Up and Escalation.
+        </h2>
+
+        <div class="feature-layout">
+
+            <div class="feature-visual">
+
+                <div class="feature-circle">
+                    !
+                </div>
+
+            </div>
+
+            <div>
+
+                <p class="section-text">
+                    The key feature of JUSTICEX is its automated
+                    follow-up and escalation system.
+                </p>
+
+                <ul class="feature-list">
+
+                    <li>
+                        <strong>Unique Complaint ID:</strong>
+                        A complaint can be identified through its
+                        unique complaint ID.
+                    </li>
+
+                    <li>
+                        <strong>Important Details:</strong>
+                        The system can record submission information,
+                        location, relevant police station, and expected
+                        action or response date.
+                    </li>
+
+                    <li>
+                        <strong>Delayed Complaint Alert:</strong>
+                        If no action or status update is recorded within
+                        the specified time, an alert or reminder can be
+                        generated.
+                    </li>
+
+                    <li>
+                        <strong>Supervisory Follow-Up:</strong>
+                        The reminder or escalation alert can be directed
+                        to the appropriate supervisory police authority.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FEATURES
+    ====================================== -->
+
+    <section class="features" id="features">
+
+        <div class="section-label">
+            JUSTICEX FEATURES
+        </div>
+
+        <h2 class="section-title">
+            Designed to Keep You Informed.
+        </h2>
+
+        <p class="section-text">
+            JUSTICEX brings important complaint information,
+            notifications, tracking, and follow-up together in one
+            digital environment.
+        </p>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">◉</div>
+
+                <h3>Complaint Tracking</h3>
+
+                <p>
+                    Follow the available status and progress of your
+                    complaint.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔔</div>
+
+                <h3>Notifications</h3>
+
+                <p>
+                    Receive relevant notifications when a complaint is
+                    received, assigned, or updated.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">◷</div>
+
+                <h3>Action History</h3>
+
+                <p>
+                    Maintain a history of important actions and
+                    notifications related to a complaint.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">!</div>
+
+                <h3>Delayed-Case Alerts</h3>
+
+                <p>
+                    Identify complaints where the expected response or
+                    action date has passed.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">↗</div>
+
+                <h3>Escalation Options</h3>
+
+                <p>
+                    Support appropriate reminders or escalation for
+                    delayed complaints.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">▣</div>
+
+                <h3>Supervisory Dashboard</h3>
+
+                <p>
+                    Supervisory officers can monitor pending and delayed
+                    complaints and follow up with the relevant police
+                    station or officer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         HOW TO USE
+    ====================================== -->
+
+    <section class="how" id="how">
+
+        <div class="section-label">
+            HOW TO USE JUSTICEX
+        </div>
+
+        <h2 class="section-title">
+            Follow the Process Carefully.
+        </h2>
+
+        <p class="section-text">
+            Read and follow the steps carefully before using the
+            JUSTICEX application.
+        </p>
+
+        <div class="steps">
+
+
+            <!-- STEP 1 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div class="step-content">
+
+                    <h3>Create an Account and Sign In</h3>
+
+                    <p>
+                        If you are using JUSTICEX for the first time,
+                        first create an account by providing the required
+                        information. After registration, sign in to
+                        access the application.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div class="step-content">
+
+                    <h3>Complete the Registration Form</h3>
+
+                    <p>
+                        Carefully fill out all required fields before
+                        creating your account. Make sure the information
+                        you provide is accurate and complete.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div class="step-content">
+
+                    <h3>Submit Your First Complaint</h3>
+
+                    <p>
+                        Clearly and accurately explain your complaint in
+                        the report description. Mention that it is your
+                        first complaint so that it can be properly
+                        identified and processed.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div class="step-content">
+
+                    <h3>Send a Reminder for a Delayed Complaint</h3>
+
+                    <p>
+                        If you have already submitted a complaint and
+                        have not received a response within the expected
+                        time, provide the relevant complaint details again.
+                    </p>
+
+                    <div class="step-details">
+
+                        <ul>
+
+                            <li>
+                                The date on which you originally
+                                submitted the complaint.
+                            </li>
+
+                            <li>
+                                The expected response or action date
+                                provided after submission.
+                            </li>
+
+                            <li>
+                                The location of the nearest police
+                                station where the complaint was submitted
+                                or assigned.
+                            </li>
+
+                            <li>
+                                A clear statement that the expected
+                                response date has passed and that you
+                                are requesting a follow-up.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         COMPLAINT FLOW
+    ====================================== -->
+
+    <section class="flow">
+
+        <div class="section-label">
+            COMPLAINT FOLLOW-UP PROCESS
+        </div>
+
+        <h2 class="section-title">
+            From Submission to Follow-Up.
+        </h2>
+
+        <p class="section-text">
+            JUSTICEX is designed to organize important complaint
+            information and support follow-up when the expected
+            response period has passed.
+        </p>
+
+        <div class="flow-container">
+
+            <div class="flow-item">
+
+                <span>01</span>
+
+                <p>
+                    Submit Complaint
+                </p>
+
+            </div>
+
+            <div class="flow-item">
+
+                <span>02</span>
+
+                <p>
+                    Complaint ID Generated
+                </p>
+
+            </div>
+
+            <div class="flow-item">
+
+                <span>03</span>
+
+                <p>
+                    Complaint Status Recorded
+                </p>
+
+            </div>
+
+            <div class="flow-item">
+
+                <span>04</span>
+
+                <p>
+                    Expected Response Date
+                </p>
+
+            </div>
+
+            <div class="flow-item">
+
+                <span>05</span>
+
+                <p>
+                    Reminder or Escalation if Delayed
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PRIVACY & ACCOUNTABILITY
+    ====================================== -->
+
+    <section class="privacy" id="privacy">
+
+        <div class="section-label">
+            SAFETY • PRIVACY • TRANSPARENCY
+        </div>
+
+        <h2 class="section-title">
+            Designed Around Trust and Accountability.
+        </h2>
+
+        <p class="section-text">
+            JUSTICEX is designed with a strong focus on safety,
+            privacy, transparency, and accountability.
+        </p>
+
+        <div class="privacy-grid">
+
+            <div class="privacy-card">
+
+                <h3>Secure Information</h3>
+
+                <p>
+                    User information and complaint details should be
+                    handled securely and accessed only by authorized
+                    personnel for legitimate complaint-management
+                    purposes.
+                </p>
+
+            </div>
+
+            <div class="privacy-card">
+
+                <h3>Transparent Tracking</h3>
+
+                <p>
+                    Important complaint information, status updates,
+                    actions, and notifications can be recorded to help
+                    users understand the progress of their complaints.
+                </p>
+
+            </div>
+
+            <div class="privacy-card">
+
+                <h3>Auditable History</h3>
+
+                <p>
+                    The system is designed to maintain a history of
+                    actions and notifications so that follow-up and
+                    escalation activity can be identified.
+                </p>
+
+            </div>
+
+            <div class="privacy-card">
+
+                <h3>Accurate Information</h3>
+
+                <p>
+                    Users should provide accurate information and
+                    carefully review their complaints before submitting
+                    them.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         IMPORTANT NOTICE
+    ====================================== -->
+
+    <section class="notice">
+
+        <div class="notice-content">
+
+            <div class="section-label" style="color: #071a33;">
+                IMPORTANT INFORMATION
+            </div>
+
+            <h2>
+                JUSTICEX Supports Communication and Accountability.
+            </h2>
+
+            <p>
+                JUSTICEX is intended to support communication,
+                complaint tracking, follow-up, and accountability.
+                It is not intended to replace official police
+                authorities or legal procedures.
+            </p>
+
+            <p>
+                Submitting a complaint through the application does not
+                automatically mean that a crime has been proven, and an
+                automated alert does not represent an official police
+                decision. Complaints should be reviewed and handled by
+                the appropriate authorized authorities.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            JUSTICEX
+        </div>
+
+        <p class="footer-description">
+            A digital crime-reporting and police complaint-management
+            application designed to support transparent complaint
+            tracking, timely follow-up, and accountability.
+        </p>
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 JUSTICEX. All Rights Reserved.
+            </span>
+
+            <span>
+                Report • Track • Follow Up
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        function toggleMenu() {
+
+            document
+                .getElementById("navLinks")
+                .classList
+                .toggle("active");
+
+        }
+
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(function(link) {
+
+                link.addEventListener(
+                    "click",
+                    function() {
+
+                        document
+                            .getElementById("navLinks")
+                            .classList
+                            .remove("active");
+
+                    }
+                );
+
+            });
+
+    </script>
+
+</body>
+</html>
